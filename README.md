@@ -1,6 +1,6 @@
 # Vision Artificial Playground
 
-**Autor:** JohnWilliams2050
+**Autor:** Juan Pabon Vargas
 
 Programas de visión artificial en C++ con OpenCV, reunidos en un solo proyecto de Visual Studio. Al ejecutarlo aparece un menú en la terminal para elegir cuál probar:
 
@@ -16,6 +16,39 @@ Programas de visión artificial en C++ con OpenCV, reunidos en un solo proyecto 
   0) Salir
 ```
 
+## Estructura del proyecto
+
+```
+Project2.sln                  Solucion de Visual Studio
+Project2/
+  main.cpp                    Menu de la terminal: lista las opciones y ejecuta la elegida
+  laboratorios.h              Declara la funcion de entrada de cada programa
+  Camera_Calibration.cpp      1. Calibracion de camara
+  filtro_mediana.cpp          2. Filtro de mediana
+  fourier.cpp                 3. Transformada de Fourier
+  histograma.cpp              4. Histogramas
+  binarizacion.cpp            5. Umbralizacion y binarizacion
+  transformacion.cpp          6. Morfologia matematica
+  vitsegmenter.cpp            7. Segmentacion ViT + CNN
+  caracterizacion.cpp         8. Caracterizacion con ORB
+  images/                     Fotos del tablero de ajedrez (calibracion) e image_1.jpg
+  letras/                     Letras escaneadas de ejemplo para la opcion 5
+  calibration.yaml            Resultado de la ultima calibracion
+```
+
+Cada programa vive en su propio `.cpp` y expone una sola función (por ejemplo `labHistograma()`); sus funciones auxiliares quedan en un `namespace` anónimo para que no choquen con las de los demás. `main.cpp` tiene una tabla con el nombre, la descripción y la función de cada opción: para agregar un programa nuevo basta con crear su `.cpp`, declarar su función en `laboratorios.h` y añadir una línea a esa tabla.
+
+## Qué hace cada programa
+
+1. **Modelos de cámara y calibración:** detecta las esquinas del tablero de ajedrez en las fotos de `images/`, calcula la matriz intrínseca y los coeficientes de distorsión de la cámara (los guarda en `calibration.yaml`) y luego muestra la webcam en vivo, original y corregida, lado a lado.
+2. **Filtro de mediana:** webcam en vivo con una barra para el tamaño del kernel y otra para agregar ruido de sal y pimienta, y así ver cómo el filtro lo elimina conservando los bordes.
+3. **Transformada de Fourier:** webcam en vivo junto a su espectro de magnitud (escala logarítmica, frecuencia 0 al centro): bajas frecuencias en el centro, bordes y texturas hacia afuera.
+4. **Histogramas:** lee una imagen en escala de grises y dibuja su histograma de 256 niveles; en consola muestra la intensidad más frecuente y la media.
+5. **Umbralización y binarización:** sobre la imagen escaneada de una letra, una barra ajusta el umbral (o se usa Otsu) y el programa identifica la letra comparándola con plantillas A–Z.
+6. **Morfología matemática:** erosión, dilatación, apertura y cierre sobre una imagen o la webcam, con barras para la operación, el tamaño y la forma del elemento estructurante y el modo gris/binario.
+7. **Segmentación ViT + CNN:** divide la imagen en parches, aplica auto-atención estilo Vision Transformer sin entrenamiento y agrupa los parches con k-means; también muestra mapas de filtros tipo CNN. Guarda los resultados como `out_*.png`.
+8. **Caracterización (ORB):** detecta puntos clave y calcula sus descriptores binarios ORB, y los empareja con una copia rotada y escalada de la imagen para mostrar que siguen reconociéndose.
+
 ## Requisitos
 
 - Windows con Visual Studio 2022 (carga de trabajo "Desarrollo para el escritorio con C++").
@@ -27,7 +60,7 @@ Programas de visión artificial en C++ con OpenCV, reunidos en un solo proyecto 
 
 1. Clonar el repositorio:
    ```
-   git clone https://github.com/JohnWilliams2050/Vision-Artificial-playground.git
+   git clone https://github.com/JohnWilliams2050/Vision-Artificial-playground-.git
    ```
 2. Abrir `Project2.sln` en Visual Studio.
 3. Elegir la configuración **Debug | x64** (o Release | x64).
